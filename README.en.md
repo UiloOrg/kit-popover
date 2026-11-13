@@ -42,26 +42,26 @@ const open = ref(false);
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `appendTo?` | `OverlayTarget` | `—` | Mount target; defaults to the global overlay container. |
-| `open?` | `boolean` | `false` | Whether visible. |
-| `placement?` | `Placement` | `'bottom'` | Placement. |
-| `trigger?` | `PopoverTrigger` | `'click'` | Trigger mode. |
-| `label?` | `string` | `—` | Accessible name. |
+| Prop         | Type             | Default    | Description                                             |
+| ------------ | ---------------- | ---------- | ------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget`  | `—`        | Mount target; defaults to the global overlay container. |
+| `open?`      | `boolean`        | `false`    | Whether visible.                                        |
+| `placement?` | `Placement`      | `'bottom'` | Placement.                                              |
+| `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                           |
+| `label?`     | `string`         | `—`        | Accessible name.                                        |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event         | Payload           | Description                      |
+| ------------- | ----------------- | -------------------------------- |
 | `update:open` | `[open: boolean]` | Emitted when visibility changes. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
+| Slot      | Description      |
+| --------- | ---------------- |
 | `default` | Trigger element. |
-| `content` | Panel content. |
+| `content` | Panel content.   |
 
 ## Examples
 
