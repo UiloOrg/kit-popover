@@ -17,3 +17,15 @@ describe('UPopover', () => {
     wrapper.unmount();
   });
 });
+
+describe('inline 预览', () => {
+  it('同时渲染触发元素与浮层内容', () => {
+    const wrapper = mount(UPopover, {
+      props: { inline: true },
+      slots: { content: '内容' },
+    });
+    expect(wrapper.find('.u-popover.is-inline').exists()).toBe(true);
+    expect(wrapper.find('.u-popover__trigger.is-inline').exists()).toBe(true);
+    wrapper.unmount();
+  });
+});

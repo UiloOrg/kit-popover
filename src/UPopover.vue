@@ -1,29 +1,38 @@
 <script setup lang="ts">
 import { resolveOverlayContainer, useAnchorStyle, useDismiss } from '@uilo/kit-overlay';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import type { Emits, Props, Slots } from './popover.types';
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   open: false,
   placement: 'bottom',
   trigger: 'click',
   label: '',
+  inline: false,
 });
 const emit = defineEmits<Emits>();
-const to = computed(() => resolveOverlayContainer('popover', props.appendTo));
+const targetVersion = ref(0);
+const to = computed(() => {
+  void targetVersion.value;
+  return resolveOverlayContainer('popover', props.appendTo);
+});
 defineSlots<Slots>();
 
 const triggerEl = ref<HTMLElement | null>(null);
 const panelEl = ref<HTMLElement | null>(null);
 const open = computed(() => props.open);
+watch(open, (value) => {
+  if (value) targetVersion.value += 1;
+});
 const placement = computed(() => props.placement);
 const style = useAnchorStyle(triggerEl, placement);
 
 const setOpen = (next: boolean): void => emit('update:open', next);
 const close = (): void => setOpen(false);
 
-useDismiss({ active: open, onDismiss: close, ignore: [triggerEl, panelEl] });
+const active = computed(() => open.value && !props.inline);
+useDismiss({ active, onDismiss: close, ignore: [triggerEl, panelEl] });
 
 const onClick = (): void => {
   if (props.trigger !== 'click') return;
@@ -41,18 +50,20 @@ const onLeave = (): void => {
   <span
     ref="triggerEl"
     class="u-popover__trigger"
+    :class="{ 'is-inline': inline }"
     @click="onClick"
     @mouseenter="onEnter"
     @mouseleave="onLeave"
   >
     <slot />
   </span>
-  <Teleport :to="to">
+  <Teleport :to="to" :disabled="inline === true">
     <div
-      v-if="open"
+      v-if="open || inline"
       ref="panelEl"
       class="u-popover"
-      :style="style"
+      :class="{ 'is-inline': inline }"
+      :style="inline ? undefined : style"
       role="dialog"
       :aria-label="label || undefined"
       @mouseenter="onEnter"
@@ -66,6 +77,20 @@ const onLeave = (): void => {
 <style scoped>
 .u-popover__trigger {
   display: inline-flex;
+}
+
+.u-popover__trigger.is-inline {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.u-popover.is-inline {
+  position: static;
+  max-width: none;
+  margin-inline: auto;
+  box-shadow: none;
 }
 
 .u-popover {

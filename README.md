@@ -6,17 +6,12 @@
 
 - 分类：浮层
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-popover
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-popover/style.css';
 ```
 
 ## 使用
@@ -38,17 +33,22 @@ const open = ref(false);
 </template>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
 
-| 属性         | 类型             | 默认值     | 说明                                  |
-| ------------ | ---------------- | ---------- | ------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`        | 挂载位置；默认使用全局 overlay 容器。 |
-| `open?`      | `boolean`        | `false`    | 是否显示。                            |
-| `placement?` | `Placement`      | `'bottom'` | 出现位置。                            |
-| `trigger?`   | `PopoverTrigger` | `'click'`  | 触发方式。                            |
-| `label?`     | `string`         | `—`        | 可访问名称。                          |
+| 属性         | 类型             | 默认值     | 说明                                       |
+| ------------ | ---------------- | ---------- | ------------------------------------------ |
+| `appendTo?`  | `OverlayTarget`  | `—`        | 挂载位置；默认使用全局 overlay 容器。      |
+| `inline?`    | `boolean`        | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。 |
+| `open?`      | `boolean`        | `false`    | 是否显示。                                 |
+| `placement?` | `Placement`      | `'bottom'` | 出现位置。                                 |
+| `trigger?`   | `PopoverTrigger` | `'click'`  | 触发方式。                                 |
+| `label?`     | `string`         | `—`        | 可访问名称。                               |
 
 ### 事件
 
@@ -62,7 +62,3 @@ const open = ref(false);
 | --------- | ---------- |
 | `default` | 触发元素。 |
 | `content` | 浮层内容。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法

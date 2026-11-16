@@ -6,17 +6,12 @@ Floating panel triggered by click or hover.
 
 - Category：Overlay
 - Since：0.1.0
+- Repository：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-popover
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-popover/style.css';
 ```
 
 ## Usage
@@ -38,17 +33,22 @@ const open = ref(false);
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop         | Type             | Default    | Description                                             |
-| ------------ | ---------------- | ---------- | ------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`        | Mount target; defaults to the global overlay container. |
-| `open?`      | `boolean`        | `false`    | Whether visible.                                        |
-| `placement?` | `Placement`      | `'bottom'` | Placement.                                              |
-| `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                           |
-| `label?`     | `string`         | `—`        | Accessible name.                                        |
+| Prop         | Type             | Default    | Description                                                       |
+| ------------ | ---------------- | ---------- | ----------------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget`  | `—`        | Mount target; defaults to the global overlay container.           |
+| `inline?`    | `boolean`        | `false`    | Render inline in the document flow for docs or embedded previews. |
+| `open?`      | `boolean`        | `false`    | Whether visible.                                                  |
+| `placement?` | `Placement`      | `'bottom'` | Placement.                                                        |
+| `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                                     |
+| `label?`     | `string`         | `—`        | Accessible name.                                                  |
 
 ### Events
 
@@ -62,7 +62,3 @@ const open = ref(false);
 | --------- | ---------------- |
 | `default` | Trigger element. |
 | `content` | Panel content.   |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
