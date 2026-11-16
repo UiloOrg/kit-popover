@@ -65,7 +65,7 @@ const onLeave = (): void => {
       :class="{ 'is-inline': inline }"
       :style="inline ? undefined : style"
       role="dialog"
-      :aria-label="label || undefined"
+      v-bind="label ? { 'aria-label': label } : {}"
       @mouseenter="onEnter"
       @mouseleave="onLeave"
     >
