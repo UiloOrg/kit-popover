@@ -26,7 +26,7 @@ watch(open, (value) => {
   if (value) targetVersion.value += 1;
 });
 const placement = computed(() => props.placement);
-const style = useAnchorStyle(triggerEl, placement);
+const style = useAnchorStyle(triggerEl, placement, { version: targetVersion });
 
 const setOpen = (next: boolean): void => emit('update:open', next);
 const close = (): void => setOpen(false);
