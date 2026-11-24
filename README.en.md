@@ -1,6 +1,8 @@
 # UPopover Popover
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-popover/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Floating panel triggered by click or hover.
 
@@ -18,6 +20,7 @@ pnpm add @uilo/kit-popover
 
 ```vue
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { UPopover } from '@uilo/kit-popover';
@@ -27,7 +30,7 @@ const open = ref(false);
 
 <template>
   <UPopover v-model:open="open" label="Details">
-    <button type="button">Show details</button>
+    <UButton size="sm">Show details</UButton>
     <template #content>Additional details go here.</template>
   </UPopover>
 </template>
@@ -58,7 +61,17 @@ const open = ref(false);
 
 ### Slots
 
-| Slot      | Description      |
-| --------- | ---------------- |
-| `default` | Trigger element. |
-| `content` | Panel content.   |
+| Slot      | Payload | Description      |
+| --------- | ------- | ---------------- |
+| `default` | —       | Trigger element. |
+| `content` | —       | Panel content.   |
+
+### Type definitions
+
+#### `PopoverTrigger`
+
+触发方式。
+
+```ts
+'click' | 'hover';
+```

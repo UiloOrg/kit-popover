@@ -1,6 +1,8 @@
 # UPopover 气泡卡片
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-popover/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 点击或悬停触发的浮层。
 
@@ -18,6 +20,7 @@ pnpm add @uilo/kit-popover
 
 ```vue
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { UPopover } from '@uilo/kit-popover';
@@ -27,7 +30,7 @@ const open = ref(false);
 
 <template>
   <UPopover v-model:open="open" label="说明">
-    <button type="button">查看说明</button>
+    <UButton size="sm">查看说明</UButton>
     <template #content>这是一段补充说明。</template>
   </UPopover>
 </template>
@@ -58,7 +61,17 @@ const open = ref(false);
 
 ### 插槽
 
-| 插槽      | 说明       |
-| --------- | ---------- |
-| `default` | 触发元素。 |
-| `content` | 浮层内容。 |
+| 插槽      | 参数 | 说明       |
+| --------- | ---- | ---------- |
+| `default` | —    | 触发元素。 |
+| `content` | —    | 浮层内容。 |
+
+### 类型定义
+
+#### `PopoverTrigger`
+
+触发方式。
+
+```ts
+'click' | 'hover';
+```
