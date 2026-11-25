@@ -3,5 +3,5 @@ export type {
   Props as PopoverProps,
   Emits as PopoverEmits,
   Slots as PopoverSlots,
-} from './popover.types';
-export type { PopoverTrigger } from './popover.types';
+} from './UPopover.vue';
+export type { PopoverTrigger } from './UPopover.vue';
