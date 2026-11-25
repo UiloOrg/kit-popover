@@ -1,22 +1,22 @@
-# UPopover 气泡卡片
+# UPopover Popover
 
-简体中文 | [English](https://github.com/UiloOrg/kit-popover/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-popover/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-点击或悬停触发的浮层。
+Floating panel triggered by click or hover.
 
-- 分类：浮层
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
+- Category：Overlay
+- Since：0.1.0
+- Repository：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-popover
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -29,44 +29,44 @@ const open = ref(false);
 </script>
 
 <template>
-  <UPopover v-model:open="open" label="说明">
-    <UButton size="sm">查看说明</UButton>
-    <template #content>这是一段补充说明。</template>
+  <UPopover v-model:open="open" label="Details">
+    <UButton size="sm">Show details</UButton>
+    <template #content>Additional details go here.</template>
   </UPopover>
 </template>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性         | 类型             | 默认值     | 说明                                       |
-| ------------ | ---------------- | ---------- | ------------------------------------------ |
-| `appendTo?`  | `OverlayTarget`  | `—`        | 挂载位置；默认使用全局 overlay 容器。      |
-| `inline?`    | `boolean`        | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。 |
-| `open?`      | `boolean`        | `false`    | 是否显示。                                 |
-| `placement?` | `Placement`      | `'bottom'` | 出现位置。                                 |
-| `trigger?`   | `PopoverTrigger` | `'click'`  | 触发方式。                                 |
-| `label?`     | `string`         | `—`        | 可访问名称。                               |
+| Prop         | Type             | Default    | Description                                                       |
+| ------------ | ---------------- | ---------- | ----------------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget`  | `—`        | Mount target; defaults to the global overlay container.           |
+| `inline?`    | `boolean`        | `false`    | Render inline in the document flow for docs or embedded previews. |
+| `open?`      | `boolean`        | `false`    | Whether visible.                                                  |
+| `placement?` | `Placement`      | `'bottom'` | Placement.                                                        |
+| `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                                     |
+| `label?`     | `string`         | `—`        | Accessible name.                                                  |
 
-### 事件
+### Events
 
-| 事件          | 参数              | 说明           |
-| ------------- | ----------------- | -------------- |
-| `update:open` | `[open: boolean]` | 显示状态变化。 |
+| Event         | Payload           | Description                      |
+| ------------- | ----------------- | -------------------------------- |
+| `update:open` | `[open: boolean]` | Emitted when visibility changes. |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明       |
-| --------- | ---- | ---------- |
-| `default` | —    | 触发元素。 |
-| `content` | —    | 浮层内容。 |
+| Slot      | Payload | Description      |
+| --------- | ------- | ---------------- |
+| `default` | —       | Trigger element. |
+| `content` | —       | Panel content.   |
 
-### 类型定义
+### Type definitions
 
 #### `PopoverTrigger`
 
