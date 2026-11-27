@@ -9,6 +9,7 @@ Floating panel triggered by click or hover.
 - Category：Overlay
 - Since：0.1.0
 - Repository：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
+- Documentation：[uilo.dev/components/popover](https://uilo.dev/components/popover)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-popover
 ```
 
 ## Usage
+
+```ts
+import { UPopover } from '@uilo/kit-popover';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -35,10 +42,6 @@ const open = ref(false);
   </UPopover>
 </template>
 ```
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
@@ -70,7 +73,7 @@ const open = ref(false);
 
 #### `PopoverTrigger`
 
-触发方式。
+Trigger mode.
 
 ```ts
 'click' | 'hover';

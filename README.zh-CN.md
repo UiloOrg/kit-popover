@@ -9,6 +9,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
+- 文档：[uilo.dev/zh-CN/components/popover](https://uilo.dev/zh-CN/components/popover)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-popover
 ```
 
 ## 使用
+
+```ts
+import { UPopover } from '@uilo/kit-popover';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -35,10 +42,6 @@ const open = ref(false);
   </UPopover>
 </template>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 

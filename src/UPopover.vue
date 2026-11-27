@@ -2,7 +2,10 @@
 import type { OverlayTarget } from '@uilo/kit-overlay';
 import type { Placement } from '@uilo/kit-overlay';
 
-/** 触发方式。 */
+/**
+ * 触发方式。
+ * @en Trigger mode.
+ */
 export type PopoverTrigger = 'click' | 'hover';
 
 /** 气泡卡片属性。 */
