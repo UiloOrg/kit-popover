@@ -51,7 +51,7 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { resolveOverlayContainer, useAnchorStyle, useDismiss } from '@uilo/kit-overlay';
+import { useAnchorStyle, useDismiss, useOverlayContainer } from '@uilo/kit-overlay';
 import { computed, ref, watch } from 'vue';
 
 const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
@@ -63,10 +63,7 @@ const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
 });
 const emit = defineEmits<Emits>();
 const targetVersion = ref(0);
-const to = computed(() => {
-  void targetVersion.value;
-  return resolveOverlayContainer('popover', props.appendTo);
-});
+const to = useOverlayContainer('popover', () => props.appendTo);
 defineSlots<Slots>();
 
 const triggerEl = ref<HTMLElement | null>(null);
