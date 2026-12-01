@@ -8,7 +8,7 @@ const open = ref(false);
 </script>
 
 <template>
-  <UPopover v-model:open="open" label="说明">
+  <UPopover v-model:open="open" label="说明" title="补充说明">
     <UButton size="sm">查看说明</UButton>
     <template #content>这是一段补充说明。</template>
   </UPopover>

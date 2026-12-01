@@ -36,7 +36,7 @@ const open = ref(false);
 </script>
 
 <template>
-  <UPopover v-model:open="open" label="Details">
+  <UPopover v-model:open="open" label="Details" title="Additional note">
     <UButton size="sm">Show details</UButton>
     <template #content>Additional details go here.</template>
   </UPopover>
@@ -47,14 +47,15 @@ const open = ref(false);
 
 ### Props
 
-| Prop         | Type             | Default    | Description                                                       |
-| ------------ | ---------------- | ---------- | ----------------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`        | Mount target; defaults to the global overlay container.           |
-| `inline?`    | `boolean`        | `false`    | Render inline in the document flow for docs or embedded previews. |
-| `open?`      | `boolean`        | `false`    | Whether visible.                                                  |
-| `placement?` | `Placement`      | `'bottom'` | Placement.                                                        |
-| `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                                     |
-| `label?`     | `string`         | `—`        | Accessible name.                                                  |
+| Prop         | Type             | Default    | Description                                              |
+| ------------ | ---------------- | ---------- | -------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget`  | `—`        | Mount target; defaults to the global overlay container.  |
+| `inline?`    | `boolean`        | `false`    | Render inline in the document flow for docs or previews. |
+| `open?`      | `boolean`        | `false`    | Whether visible.                                         |
+| `placement?` | `Placement`      | `'bottom'` | Placement.                                               |
+| `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                            |
+| `label?`     | `string`         | `—`        | Accessible name.                                         |
+| `title?`     | `string`         | `—`        | Title.                                                   |
 
 ### Events
 
@@ -68,6 +69,7 @@ const open = ref(false);
 | --------- | ------- | ---------------- |
 | `default` | —       | Trigger element. |
 | `content` | —       | Panel content.   |
+| `title`   | —       | Custom title.    |
 
 ### Type definitions
 

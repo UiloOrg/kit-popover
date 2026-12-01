@@ -36,7 +36,7 @@ const open = ref(false);
 </script>
 
 <template>
-  <UPopover v-model:open="open" label="说明">
+  <UPopover v-model:open="open" label="说明" title="补充说明">
     <UButton size="sm">查看说明</UButton>
     <template #content>这是一段补充说明。</template>
   </UPopover>
@@ -55,6 +55,7 @@ const open = ref(false);
 | `placement?` | `Placement`      | `'bottom'` | 出现位置。                                 |
 | `trigger?`   | `PopoverTrigger` | `'click'`  | 触发方式。                                 |
 | `label?`     | `string`         | `—`        | 可访问名称。                               |
+| `title?`     | `string`         | `—`        | 标题。                                     |
 
 ### 事件
 
@@ -64,10 +65,11 @@ const open = ref(false);
 
 ### 插槽
 
-| 插槽      | 参数 | 说明       |
-| --------- | ---- | ---------- |
-| `default` | —    | 触发元素。 |
-| `content` | —    | 浮层内容。 |
+| 插槽      | 参数 | 说明         |
+| --------- | ---- | ------------ |
+| `default` | —    | 触发元素。   |
+| `content` | —    | 浮层内容。   |
+| `title`   | —    | 自定义标题。 |
 
 ### 类型定义
 

@@ -1,13 +1,16 @@
 {
   "meta.title": "Popover",
   "meta.description": "Floating panel triggered by click or hover.",
+  "props.appendTo": "Mount target; defaults to the global overlay container.",
+  "props.inline": "Render inline in the document flow for docs or previews.",
   "props.open": "Whether visible.",
   "props.placement": "Placement.",
   "props.trigger": "Trigger mode.",
   "props.label": "Accessible name.",
+  "props.title": "Title.",
   "events.update:open": "Emitted when visibility changes.",
   "slots.default": "Trigger element.",
   "slots.content": "Panel content.",
-  "examples.BasicDemo": "Basic usage",
-  "props.appendTo": "Mount target; defaults to the global overlay container."
+  "slots.title": "Custom title.",
+  "examples.BasicDemo": "Basic usage"
 }

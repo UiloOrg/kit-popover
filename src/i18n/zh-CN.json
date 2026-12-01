@@ -1,4 +1,16 @@
 {
   "meta.title": "气泡卡片",
-  "meta.description": "点击或悬停触发的浮层。"
+  "meta.description": "点击或悬停触发的浮层。",
+  "props.appendTo": "挂载位置；默认使用全局 overlay 容器。",
+  "props.inline": "内联渲染在文档流中，用于文档或嵌入式预览。",
+  "props.open": "是否显示。",
+  "props.placement": "出现位置。",
+  "props.trigger": "触发方式。",
+  "props.label": "可访问名称。",
+  "props.title": "标题。",
+  "events.update:open": "显示状态变化。",
+  "slots.default": "触发元素。",
+  "slots.content": "浮层内容。",
+  "slots.title": "自定义标题。",
+  "examples.BasicDemo": "基础用法"
 }

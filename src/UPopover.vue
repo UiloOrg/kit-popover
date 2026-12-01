@@ -33,6 +33,11 @@ export interface Props {
   trigger?: PopoverTrigger;
   /** 可访问名称。 */
   label?: string;
+  /**
+   * 标题。
+   * @en Title.
+   */
+  title?: string;
 }
 
 /** 气泡卡片事件。 */
@@ -47,6 +52,8 @@ export interface Slots {
   default: () => unknown;
   /** 浮层内容。 */
   content: () => unknown;
+  /** 自定义标题。 */
+  title: () => unknown;
 }
 </script>
 
@@ -59,6 +66,7 @@ const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   placement: 'bottom',
   trigger: 'click',
   label: '',
+  title: '',
   inline: false,
 });
 const emit = defineEmits<Emits>();
@@ -73,7 +81,22 @@ watch(open, (value) => {
   if (value) targetVersion.value += 1;
 });
 const placement = computed(() => props.placement);
-const style = useAnchorStyle(triggerEl, placement, { version: targetVersion });
+const panelSize = ref({ width: 0, height: 0 });
+watch(
+  panelEl,
+  (element) => {
+    if (!element) {
+      panelSize.value = { width: 0, height: 0 };
+      return;
+    }
+    const next = { width: element.offsetWidth, height: element.offsetHeight };
+    if (next.width !== panelSize.value.width || next.height !== panelSize.value.height) {
+      panelSize.value = next;
+    }
+  },
+  { flush: 'post' },
+);
+const style = useAnchorStyle(triggerEl, placement, { version: targetVersion, panelSize });
 
 const setOpen = (next: boolean): void => emit('update:open', next);
 const close = (): void => setOpen(false);
@@ -116,6 +139,9 @@ const onLeave = (): void => {
       @mouseenter="onEnter"
       @mouseleave="onLeave"
     >
+      <p v-if="title || $slots.title" class="u-popover__title">
+        <slot name="title">{{ title }}</slot>
+      </p>
       <slot name="content" />
     </div>
   </Teleport>
@@ -149,5 +175,10 @@ const onLeave = (): void => {
   box-shadow: var(--uilo-shadow-md);
   color: var(--uilo-color-text-primary);
   font-size: var(--uilo-font-size-13);
+}
+
+.u-popover__title {
+  margin: 0 0 var(--uilo-space-2);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

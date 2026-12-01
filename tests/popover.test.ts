@@ -28,4 +28,20 @@ describe('inline 预览', () => {
     expect(wrapper.find('.u-popover__trigger.is-inline').exists()).toBe(true);
     wrapper.unmount();
   });
+
+  it('渲染标题且插槽优先', () => {
+    const wrapper = mount(UPopover, {
+      props: { inline: true, title: '说明标题' },
+      slots: { content: '内容' },
+    });
+    expect(wrapper.find('.u-popover__title').text()).toBe('说明标题');
+    wrapper.unmount();
+
+    const custom = mount(UPopover, {
+      props: { inline: true },
+      slots: { content: '内容', title: '自定义标题' },
+    });
+    expect(custom.find('.u-popover__title').text()).toBe('自定义标题');
+    custom.unmount();
+  });
 });
