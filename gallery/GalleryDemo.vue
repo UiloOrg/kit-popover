@@ -7,8 +7,8 @@ import { UPopover } from '@uilo/kit-popover';
 <template>
   <div class="gallery-demo">
     <UPopover inline>
-      <UButton>触发器</UButton>
-      <template #content>气泡内容</template>
+      <UButton size="sm">触发器</UButton>
+      <template #content><span class="gallery-demo__text">气泡内容</span></template>
     </UPopover>
   </div>
 </template>
@@ -17,61 +17,34 @@ import { UPopover } from '@uilo/kit-popover';
 .gallery-demo {
   box-sizing: border-box;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--uilo-space-2);
-  width: 180px;
-  padding: var(--uilo-space-3);
+  width: 200px;
+  padding: var(--uilo-space-2);
   border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
-  box-shadow: var(--uilo-shadow-sm);
+  background-color: var(--uilo-color-bg-subtle);
 }
 
-.gallery-demo > * {
-  flex-shrink: 0;
+.gallery-demo :deep(.u-popover__trigger) {
+  margin-bottom: 6px;
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--uilo-space-2);
+.gallery-demo :deep(.u-popover__trigger .u-button) {
+  height: 24px;
+  padding: 0 var(--uilo-space-2);
+  font-size: var(--uilo-font-size-12);
 }
 
-.block {
-  position: relative;
-  width: 100%;
-  height: 64px;
+.gallery-demo :deep(.u-popover) {
+  width: 164px;
+  padding: var(--uilo-space-2);
+  border-radius: var(--uilo-radius-md);
+  box-shadow: var(--uilo-shadow-md);
 }
 
-.media {
-  width: 100%;
-}
-
-.bar {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-bg-subtle);
+.gallery-demo__text {
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
-}
-
-.cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-brand-100);
-  color: var(--uilo-color-brand-700);
-  font-size: var(--uilo-font-size-12);
-}
-
-:deep(.u-popover__trigger.is-inline) {
-  margin-bottom: var(--uilo-space-2);
-}
-
-:deep(.u-popover.is-inline) {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
 }
 </style>
