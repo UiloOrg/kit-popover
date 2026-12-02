@@ -54,8 +54,8 @@ const open = ref(false);
 | `open?`      | `boolean`        | `false`    | Whether visible.                                         |
 | `placement?` | `Placement`      | `'bottom'` | Placement.                                               |
 | `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                            |
-| `label?`     | `string`         | `—`        | Accessible name.                                         |
-| `title?`     | `string`         | `—`        | Title.                                                   |
+| `label?`     | `string`         | `''`       | Accessible name.                                         |
+| `title?`     | `string`         | `''`       | Title.                                                   |
 
 ### Events
 

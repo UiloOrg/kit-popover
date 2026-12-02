@@ -54,8 +54,8 @@ const open = ref(false);
 | `open?`      | `boolean`        | `false`    | 是否显示。                                 |
 | `placement?` | `Placement`      | `'bottom'` | 出现位置。                                 |
 | `trigger?`   | `PopoverTrigger` | `'click'`  | 触发方式。                                 |
-| `label?`     | `string`         | `—`        | 可访问名称。                               |
-| `title?`     | `string`         | `—`        | 标题。                                     |
+| `label?`     | `string`         | `''`       | 可访问名称。                               |
+| `title?`     | `string`         | `''`       | 标题。                                     |
 
 ### 事件
 

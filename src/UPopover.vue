@@ -60,8 +60,8 @@ export interface Slots {
 <script setup lang="ts">
 import { useAnchorStyle, useDismiss, useOverlayContainer } from '@uilo/kit-overlay';
 import { computed, ref, watch } from 'vue';
-
-const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
+import { useComponentProps } from '@uilo/kit-config';
+const rawProps = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   open: false,
   placement: 'bottom',
   trigger: 'click',
@@ -70,17 +70,18 @@ const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   inline: false,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UPopover', rawProps);
 const targetVersion = ref(0);
 const to = useOverlayContainer('popover', () => props.appendTo);
 defineSlots<Slots>();
 
 const triggerEl = ref<HTMLElement | null>(null);
 const panelEl = ref<HTMLElement | null>(null);
-const open = computed(() => props.open);
-watch(open, (value) => {
+const resolvedOpen = computed(() => props.open);
+watch(resolvedOpen, (value) => {
   if (value) targetVersion.value += 1;
 });
-const placement = computed(() => props.placement);
+const resolvedPlacement = computed(() => props.placement);
 const panelSize = ref({ width: 0, height: 0 });
 watch(
   panelEl,
@@ -96,12 +97,12 @@ watch(
   },
   { flush: 'post' },
 );
-const style = useAnchorStyle(triggerEl, placement, { version: targetVersion, panelSize });
+const style = useAnchorStyle(triggerEl, resolvedPlacement, { version: targetVersion, panelSize });
 
 const setOpen = (next: boolean): void => emit('update:open', next);
 const close = (): void => setOpen(false);
 
-const active = computed(() => open.value && !props.inline);
+const active = computed(() => resolvedOpen.value && !props.inline);
 useDismiss({ active, onDismiss: close, ignore: [triggerEl, panelEl] });
 
 const onClick = (): void => {
@@ -129,7 +130,7 @@ const onLeave = (): void => {
   </span>
   <Teleport :to="to" :disabled="inline === true">
     <div
-      v-if="open || inline"
+      v-if="resolvedOpen || inline"
       ref="panelEl"
       class="u-popover"
       :class="{ 'is-inline': inline }"

@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UPopover } from './UPopover.vue';
 export type {
   Props as PopoverProps,
