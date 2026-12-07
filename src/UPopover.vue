@@ -157,7 +157,7 @@ const onLeave = (): void => {
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--uilo-size-8);
 }
 
 .u-popover.is-inline {
@@ -168,9 +168,9 @@ const onLeave = (): void => {
 }
 
 .u-popover {
-  max-width: 320px;
+  max-width: var(--uilo-size-320);
   padding: var(--uilo-space-3) var(--uilo-space-4);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-md);
