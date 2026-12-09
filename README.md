@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UPopover Popover
 
 English | [简体中文](https://github.com/UiloOrg/kit-popover/blob/main/README.zh-CN.md)
@@ -47,21 +54,33 @@ const open = ref(false);
 
 ### Props
 
-| Prop         | Type             | Default    | Description                                              |
-| ------------ | ---------------- | ---------- | -------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`        | Mount target; defaults to the global overlay container.  |
-| `inline?`    | `boolean`        | `false`    | Render inline in the document flow for docs or previews. |
-| `open?`      | `boolean`        | `false`    | Whether visible.                                         |
-| `placement?` | `Placement`      | `'bottom'` | Placement.                                               |
-| `trigger?`   | `PopoverTrigger` | `'click'`  | Trigger mode.                                            |
-| `label?`     | `string`         | `''`       | Accessible name.                                         |
-| `title?`     | `string`         | `''`       | Title.                                                   |
+| Prop          | Type                               | Default    | Description                                                         |
+| ------------- | ---------------------------------- | ---------- | ------------------------------------------------------------------- |
+| `appendTo?`   | `OverlayTarget`                    | `—`        | Mount target; defaults to the global overlay container.             |
+| `inline?`     | `boolean`                          | `false`    | Render inline in the document flow for docs or previews.            |
+| `open?`       | `boolean`                          | `false`    | Whether visible.                                                    |
+| `placement?`  | `Placement`                        | `'bottom'` | Placement.                                                          |
+| `trigger?`    | `PopoverTrigger`                   | `'click'`  | Trigger mode.                                                       |
+| `label?`      | `string`                           | `''`       | Accessible name.                                                    |
+| `dock?`       | `'bottom'`                         | `—`        | Dock the panel to the viewport bottom for a mobile sheet.           |
+| `title?`      | `string`                           | `''`       | Title.                                                              |
+| `panelStyle?` | `Record<string, string \| number>` | `—`        | Extra panel styles; can override anchored width and similar values. |
+| `panelClass?` | `string`                           | `''`       | Extra panel class name.                                             |
 
 ### Events
 
 | Event         | Payload           | Description                      |
 | ------------- | ----------------- | -------------------------------- |
 | `update:open` | `[open: boolean]` | Emitted when visibility changes. |
+
+### Exposed API
+
+| Method    | Type                  | Description |
+| --------- | --------------------- | ----------- |
+| `trigger` | `HTMLElement \| null` | —           |
+| `panel`   | `HTMLElement \| null` | —           |
+| `isOpen`  | `boolean`             | —           |
+| `close`   | `() => void`          | —           |
 
 ### Slots
 

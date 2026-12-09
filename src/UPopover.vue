@@ -1,7 +1,4 @@
 <script lang="ts">
-import type { OverlayTarget } from '@uilo/kit-overlay';
-import type { Placement } from '@uilo/kit-overlay';
-
 /**
  * 触发方式。
  * @en Trigger mode.
@@ -34,10 +31,37 @@ export interface Props {
   /** 可访问名称。 */
   label?: string;
   /**
+   * 将面板停靠到视口底部（移动端底部面板）。
+   * @en Dock the panel to the viewport bottom for a mobile sheet.
+   */
+  dock?: 'bottom';
+  /**
    * 标题。
    * @en Title.
    */
   title?: string;
+  /**
+   * 面板附加样式；可覆盖宽度等锚定样式。
+   * @en Extra panel styles; can override anchored width and similar values.
+   */
+  panelStyle?: Record<string, string | number>;
+  /**
+   * 面板附加类名。
+   * @en Extra panel class name.
+   */
+  panelClass?: string;
+}
+
+/** 气泡卡片暴露。 */
+export interface Expose {
+  /** 触发元素。 */
+  trigger: HTMLElement | null;
+  /** 浮层元素。 */
+  panel: HTMLElement | null;
+  /** 当前是否展开。 */
+  isOpen: boolean;
+  /** 关闭浮层。 */
+  close: () => void;
 }
 
 /** 气泡卡片事件。 */
@@ -58,19 +82,27 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps, useInputMode } from '@uilo/kit-config';
 import { useAnchorStyle, useDismiss, useOverlayContainer } from '@uilo/kit-overlay';
 import { computed, ref, watch } from 'vue';
-import { useComponentProps } from '@uilo/kit-config';
+
+import type { OverlayTarget, Placement } from '@uilo/kit-overlay';
+
 const rawProps = withDefaults(defineProps<Props & { inline?: boolean }>(), {
+  appendTo: undefined,
+  dock: undefined,
   open: false,
   placement: 'bottom',
   trigger: 'click',
   label: '',
   title: '',
+  panelStyle: undefined,
+  panelClass: '',
   inline: false,
 });
 const emit = defineEmits<Emits>();
 const props = useComponentProps('UPopover', rawProps);
+const inputMode = useInputMode();
 const targetVersion = ref(0);
 const to = useOverlayContainer('popover', () => props.appendTo);
 defineSlots<Slots>();
@@ -98,6 +130,22 @@ watch(
   { flush: 'post' },
 );
 const style = useAnchorStyle(triggerEl, resolvedPlacement, { version: targetVersion, panelSize });
+const resolvedStyle = computed(() => {
+  const base = props.inline
+    ? undefined
+    : props.dock === 'bottom'
+      ? {
+          position: 'fixed',
+          top: 'auto',
+          right: '0',
+          bottom: '0',
+          left: '0',
+          width: '100%',
+          maxWidth: 'calc(100vw - var(--uilo-space-4))',
+        }
+      : style.value;
+  return { ...(base ?? {}), ...(props.panelStyle ?? {}) };
+});
 
 const setOpen = (next: boolean): void => emit('update:open', next);
 const close = (): void => setOpen(false);
@@ -105,16 +153,19 @@ const close = (): void => setOpen(false);
 const active = computed(() => resolvedOpen.value && !props.inline);
 useDismiss({ active, onDismiss: close, ignore: [triggerEl, panelEl] });
 
+const hoverEnabled = computed(() => props.trigger === 'hover' && !inputMode.value.coarsePointer);
 const onClick = (): void => {
-  if (props.trigger !== 'click') return;
+  if (props.trigger === 'hover' && hoverEnabled.value) return;
   setOpen(!props.open);
 };
 const onEnter = (): void => {
-  if (props.trigger === 'hover') setOpen(true);
+  if (hoverEnabled.value) setOpen(true);
 };
 const onLeave = (): void => {
-  if (props.trigger === 'hover') setOpen(false);
+  if (hoverEnabled.value) setOpen(false);
 };
+
+defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close });
 </script>
 
 <template>
@@ -133,8 +184,8 @@ const onLeave = (): void => {
       v-if="resolvedOpen || inline"
       ref="panelEl"
       class="u-popover"
-      :class="{ 'is-inline': inline }"
-      :style="inline ? undefined : style"
+      :class="[{ 'is-inline': inline, 'is-docked': dock === 'bottom' }, panelClass]"
+      :style="resolvedStyle"
       role="dialog"
       v-bind="label ? { 'aria-label': label } : {}"
       @mouseenter="onEnter"
@@ -160,6 +211,13 @@ const onLeave = (): void => {
   margin-bottom: var(--uilo-size-8);
 }
 
+.u-popover.is-docked {
+  max-height: min(80dvh, var(--uilo-size-640));
+  padding-bottom: max(var(--uilo-space-3), var(--uilo-safe-area-bottom));
+  border-radius: var(--uilo-radius-lg) var(--uilo-radius-lg) 0 0;
+  box-shadow: var(--uilo-shadow-lg);
+}
+
 .u-popover.is-inline {
   position: static;
   max-width: none;
@@ -168,8 +226,12 @@ const onLeave = (): void => {
 }
 
 .u-popover {
-  max-width: var(--uilo-size-320);
+  box-sizing: border-box;
+  max-width: min(var(--uilo-size-320), calc(100vw - var(--uilo-space-4)));
+  max-height: min(70dvh, var(--uilo-size-480));
   padding: var(--uilo-space-3) var(--uilo-space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);

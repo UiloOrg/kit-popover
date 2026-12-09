@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UPopover 气泡卡片
 
 [English](https://github.com/UiloOrg/kit-popover/blob/main/README.md) | 简体中文
@@ -47,21 +54,33 @@ const open = ref(false);
 
 ### 属性
 
-| 属性         | 类型             | 默认值     | 说明                                       |
-| ------------ | ---------------- | ---------- | ------------------------------------------ |
-| `appendTo?`  | `OverlayTarget`  | `—`        | 挂载位置；默认使用全局 overlay 容器。      |
-| `inline?`    | `boolean`        | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。 |
-| `open?`      | `boolean`        | `false`    | 是否显示。                                 |
-| `placement?` | `Placement`      | `'bottom'` | 出现位置。                                 |
-| `trigger?`   | `PopoverTrigger` | `'click'`  | 触发方式。                                 |
-| `label?`     | `string`         | `''`       | 可访问名称。                               |
-| `title?`     | `string`         | `''`       | 标题。                                     |
+| 属性          | 类型                               | 默认值     | 说明                                       |
+| ------------- | ---------------------------------- | ---------- | ------------------------------------------ |
+| `appendTo?`   | `OverlayTarget`                    | `—`        | 挂载位置；默认使用全局 overlay 容器。      |
+| `inline?`     | `boolean`                          | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。 |
+| `open?`       | `boolean`                          | `false`    | 是否显示。                                 |
+| `placement?`  | `Placement`                        | `'bottom'` | 出现位置。                                 |
+| `trigger?`    | `PopoverTrigger`                   | `'click'`  | 触发方式。                                 |
+| `label?`      | `string`                           | `''`       | 可访问名称。                               |
+| `dock?`       | `'bottom'`                         | `—`        | 将面板停靠到视口底部（移动端底部面板）。   |
+| `title?`      | `string`                           | `''`       | 标题。                                     |
+| `panelStyle?` | `Record<string, string \| number>` | `—`        | 面板附加样式；可覆盖宽度等锚定样式。       |
+| `panelClass?` | `string`                           | `''`       | 面板附加类名。                             |
 
 ### 事件
 
 | 事件          | 参数              | 说明           |
 | ------------- | ----------------- | -------------- |
 | `update:open` | `[open: boolean]` | 显示状态变化。 |
+
+### 实例方法
+
+| 方法      | 类型                  | 说明           |
+| --------- | --------------------- | -------------- |
+| `trigger` | `HTMLElement \| null` | 触发元素。     |
+| `panel`   | `HTMLElement \| null` | 浮层元素。     |
+| `isOpen`  | `boolean`             | 当前是否展开。 |
+| `close`   | `() => void`          | 关闭浮层。     |
 
 ### 插槽
 
