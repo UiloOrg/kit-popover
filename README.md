@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-popover/blob/main/README
 
 Floating panel triggered by click or hover.
 
-- Category：Overlay
-- Since：0.1.0
-- Repository：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
-- Documentation：[uilo.dev/components/popover](https://uilo.dev/components/popover)
+- Category: Overlay
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
+- Documentation: [uiloorg.github.io/kit/components/popover](https://uiloorg.github.io/kit/components/popover)
 
 ## Install
 

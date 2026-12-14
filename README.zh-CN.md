@@ -16,7 +16,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-popover](https://github.com/UiloOrg/kit-popover)
-- 文档：[uilo.dev/zh-CN/components/popover](https://uilo.dev/zh-CN/components/popover)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/popover](https://uiloorg.github.io/kit/zh-CN/components/popover)
 
 ## 安装
 
