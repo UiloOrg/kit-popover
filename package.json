@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-popover",
   "version": "1.0.0",
-  "description": "Uilo base-vue 气泡卡片组件",
+  "description": "Popover card component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
