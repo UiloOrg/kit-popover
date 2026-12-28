@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-popover",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Popover card component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
